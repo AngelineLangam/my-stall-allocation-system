@@ -25,3 +25,12 @@ The system features an interactive stall map that shows open and taken slots in 
 - Only the Market Office can approve applications and record payments.
 - Vendors can only see and apply for stalls that are currently open; they cannot see other vendors' applications.
 - A vendor is strictly blocked by the system from having more than one approved stall.
+
+## Activity #4 Postman Test Evidence
+Here is my key rule test for `applications.php`:
+
+**Success (201 Created):**
+![Success Test](postman-pass-201.png)
+
+**Failure (409 Conflict):**
+![Failure Test](postman-fail-409.png)

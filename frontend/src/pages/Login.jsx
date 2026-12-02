@@ -26,21 +26,6 @@ export default function Login() {
     }
   }
 
-  // Updated to fill the new Angeline and Harvey emails
-  const fillCreds = (role) => {
-    setErr('');
-    if (role === 'admin') {
-      setEmail('admin@tiangelumina.com');
-      setPassword('password123');
-    } else if (role === 'angeline') {
-      setEmail('angeline@tiangelumina.com');
-      setPassword('password123');
-    } else if (role === 'harvey') {
-      setEmail('harvey@tiangelumina.com');
-      setPassword('password123');
-    }
-  };
-
   return (
     <div className="login-wrapper">
       
@@ -98,32 +83,12 @@ export default function Login() {
               </button>
             </form>
 
-            {/* Demo Accounts Section */}
-            <div className="login-demo-section">
-              <p className="hint">User Accounts</p>
-              <div className="demo-buttons" style={{ flexWrap: 'wrap' }}>
-                <button 
-                  type="button" 
-                  onClick={() => fillCreds('admin')}
-                  style={{ background: 'var(--brand-light)', color: 'var(--brand-hover)', padding: '0.4rem 0.75rem', fontSize: '0.75rem', boxShadow: 'none' }}
-                >
-                  Fill Admin
-                </button>
-                <button 
-                  type="button" 
-                  onClick={() => fillCreds('angeline')}
-                  style={{ background: 'var(--brand-light)', color: 'var(--brand-hover)', padding: '0.4rem 0.75rem', fontSize: '0.75rem', boxShadow: 'none' }}
-                >
-                  Fill Angeline
-                </button>
-                <button 
-                  type="button" 
-                  onClick={() => fillCreds('harvey')}
-                  style={{ background: 'var(--brand-light)', color: 'var(--brand-hover)', padding: '0.4rem 0.75rem', fontSize: '0.75rem', boxShadow: 'none' }}
-                >
-                  Fill Harvey
-                </button>
-              </div>
+            {/* Test Accounts Text (Required by Instructor) */}
+            <div style={{ marginTop: '2rem', textAlign: 'center', fontSize: '0.8rem', color: '#666' }}>
+              <p style={{ fontWeight: 'bold', marginBottom: '0.2rem' }}>Test Accounts</p>
+              <p>Admin: admin@tiangelumina.com / password123</p>
+              <p>Angeline: angeline@tiangelumina.com / password123</p>
+              <p>Harvey: harvey@tiangelumina.com / password123</p>
             </div>
 
           </div>

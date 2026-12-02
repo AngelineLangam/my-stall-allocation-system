@@ -43,9 +43,9 @@ CREATE TABLE payments (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO users (name, email, password_hash, role) VALUES
-('Market Office Admin', 'admin@tiangelumina.com', '$2y$10$aN8qb37nMKYQ6HA7U7ZZzeErjXkIiSwkDMbJyU2PS7O.msV9HtENe', 'market_office'),
-('Vendor Angeline',         'angeline@tiangelumina.com',  '$2y$10$aN8qb37nMKYQ6HA7U7ZZzeErjXkIiSwkDMbJyU2PS7O.msV9HtENe', 'vendor'),
-('Vendor Harvey',        'harvey@tiangelumina.com', '$2y$10$aN8qb37nMKYQ6HA7U7ZZzeErjXkIiSwkDMbJyU2PS7O.msV9HtENe', 'vendor');
+('Market Office Admin', 'admin@tiangelumina.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'market_office'),
+('Vendor Angeline',         'angeline@tiangelumina.com',  '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'vendor'),
+('Vendor Harvey',        'harvey@tiangelumina.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'vendor');
 
 INSERT INTO stalls (section, size, fee_per_day, status) VALUES
 ('A','small',  150.00,'open'),

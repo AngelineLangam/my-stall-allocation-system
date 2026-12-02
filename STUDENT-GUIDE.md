@@ -36,10 +36,8 @@ The system features an interactive stall map that shows open and taken slots in 
 ## Activity #4 Postman Test Evidence
 Here is my key rule test for `applications.php`:
 
-<<<<<<< HEAD:README.md
 **Success (201 Created):**
 ![Success Test](postman-pass-201.png)
-=======
 1. Clone the repo **into XAMPP's htdocs**:
    - Windows: `C:\xampp\htdocs\`
    - Mac: `/Applications/XAMPP/xamppfiles/htdocs/`
@@ -59,7 +57,6 @@ Here is my key rule test for `applications.php`:
    npm run dev
    ```
    Open the link it shows (usually http://localhost:5173). The example Notes app should load.
->>>>>>> 060e495feeb6cec01042c660d3312ff52a1c3531:STUDENT-GUIDE.md
 
 **Failure (409 Conflict):**
 ![Failure Test](postman-fail-409.png)

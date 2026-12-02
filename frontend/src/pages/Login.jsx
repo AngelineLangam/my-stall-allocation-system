@@ -100,7 +100,7 @@ export default function Login() {
 
             {/* Demo Accounts Section */}
             <div className="login-demo-section">
-              <p className="hint">Demo Accounts</p>
+              <p className="hint">User Accounts</p>
               <div className="demo-buttons" style={{ flexWrap: 'wrap' }}>
                 <button 
                   type="button" 

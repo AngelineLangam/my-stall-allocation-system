@@ -10,29 +10,37 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// 1. Check if the live server provided a local config file
+// 1. Check if we are on the live server (it will have its own config file)
+// If not, fallback to the local XAMPP setup.
 $localConfigPath = __DIR__ . '/config.local.php';
 
 if (file_exists($localConfigPath)) {
-    // The server environment (AWS/Instructor's server)
-    require $localConfigPath;
+    require $localConfigPath; // Loads local XAMPP credentials
 } else {
-    // 2. Local XAMPP environment fallback
+    // THIS IS FOR THE LIVE SERVER
+    // Your instructor's server likely uses these defaults, or you need to 
+    // get the exact DB_NAME, DB_USER, DB_PASS from your hosting panel.
     define('DB_HOST', 'localhost');
-    define('DB_NAME', 'tiangelumina'); // Make sure this matches your local DB name
-    define('DB_USER', 'root');
-    define('DB_PASS', '');
+    define('DB_NAME', 'your_live_database_name'); // <-- UPDATE THIS if needed
+    define('DB_USER', 'your_live_database_user'); // <-- UPDATE THIS if needed
+    define('DB_PASS', 'your_live_database_pass'); // <-- UPDATE THIS if needed
 }
 
 function db(): PDO {
     static $pdo = null;
     if ($pdo === null) {
         $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
-        $pdo = new PDO($dsn, DB_USER, DB_PASS, [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES   => false,
-        ]);
+        try {
+            $pdo = new PDO($dsn, DB_USER, DB_PASS, [
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES   => false,
+            ]);
+        } catch (PDOException $e) {
+            // Log the real error so you can see it in the server logs
+            error_log("Database connection failed: " . $e->getMessage());
+            json_out(['error' => 'Database connection error. Please contact support.'], 500);
+        }
     }
     return $pdo;
 }

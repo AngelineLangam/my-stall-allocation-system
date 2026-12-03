@@ -10,10 +10,19 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'tiangelumina');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+// 1. Check if the live server provided a local config file
+$localConfigPath = __DIR__ . '/config.local.php';
+
+if (file_exists($localConfigPath)) {
+    // The server environment (AWS/Instructor's server)
+    require $localConfigPath;
+} else {
+    // 2. Local XAMPP environment fallback
+    define('DB_HOST', 'localhost');
+    define('DB_NAME', 'tiangelumina'); // Make sure this matches your local DB name
+    define('DB_USER', 'root');
+    define('DB_PASS', '');
+}
 
 function db(): PDO {
     static $pdo = null;

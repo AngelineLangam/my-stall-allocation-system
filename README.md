@@ -38,25 +38,6 @@ Here is my key rule test for `applications.php`:
 
 **Success (201 Created):**
 ![Success Test](postman-pass-201.png)
-1. Clone the repo **into XAMPP's htdocs**:
-   - Windows: `C:\xampp\htdocs\`
-   - Mac: `/Applications/XAMPP/xamppfiles/htdocs/`
-   ```bash
-   git clone https://github.com/mit-adrian/YOUR-REPO.git
-   cd YOUR-REPO
-   git checkout dev
-   ```
-2. Start **Apache** and **MySQL** in XAMPP.
-3. In **phpMyAdmin** (http://localhost/phpmyadmin): create a database named `it304_local`, then **Import** `database.sql`.
-4. Copy `api/config.local.example.php` to `api/config.local.php`. Edit it only if your MySQL password isn't empty.
-5. Check the API: open `http://localhost/YOUR-REPO/api/health.php`. You should see `"db":"ok"`.
-6. Run the frontend:
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-   Open the link it shows (usually http://localhost:5173). The example Notes app should load.
 
 **Failure (409 Conflict):**
 ![Failure Test](postman-fail-409.png)

@@ -1,5 +1,10 @@
 <?php
-// api/me.php
-require __DIR__ . '/config.php';
-$u = require_login();
-json_out(['user' => $u]);
+declare(strict_types=1);
+
+require __DIR__ . '/db.php';
+
+$user = require_login();
+
+json_out([
+    'user' => $user
+]);

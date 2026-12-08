@@ -1,7 +1,8 @@
 <?php
-declare(strict_types=1);
 
-define('DB_HOST', '127.0.0.1');
-define('DB_NAME', 'tiangelumina1');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+return [
+    'db_host' => '127.0.0.1',
+    'db_name' => 'tiangelumina',
+    'db_user' => 'root',
+    'db_pass' => '',
+];
